@@ -1,0 +1,295 @@
+# CartX -- E-Commerce Customer Analysis Dashboard
+
+An end-to-end **E-Commerce Customer Analysis** project built using
+**Python, Pandas, NumPy, SQL, and Power BI**. The project explores
+customer behaviour, order performance, revenue trends, product
+categories, payment methods, and city-wise sales through an interactive
+Power BI dashboard.
+
+> **Dashboard preview**
+>
+> Add your exported dashboard screenshot to the repository (for example,
+> `assets/cartx-dashboard.png`) and keep this image reference:
+>
+> `![CartX E-Commerce Dashboard](assets/cartx-dashboard.png)`
+
+------------------------------------------------------------------------
+
+## 1. Project Objective
+
+The objective of this project is to analyse e-commerce sales and
+customer data to understand business performance and support data-driven
+decisions.
+
+The analysis focuses on: - Tracking revenue, orders, customers, and
+average order value (AOV). - Understanding monthly revenue trends. -
+Analysing order status and payment methods. - Comparing revenue across
+product categories and cities. - Identifying useful business insights
+from the data.
+
+## 2. Dataset
+
+The project uses an e-commerce customer/order dataset sourced from
+**Kaggle**.
+
+-   **Raw dataset:** 1,012 rows and 14 columns.
+-   **Cleaned dataset:** 995 rows and 14 columns.
+-   **Data quality work:** handled missing values and checked for
+    duplicate records.
+-   **Date field:** `order_date`.
+-   **Business fields:** customer, product, category, quantity, price,
+    discount, payment method, and order status.
+
+### Main columns
+
+  Column             Description
+  ------------------ ------------------------
+  `order_id`         Unique order reference
+  `order_date`       Date of the order
+  `customer_id`      Customer identifier
+  `customer_name`    Customer name
+  `gender`           Customer gender
+  `age`              Customer age
+  `city`             Customer city
+  `product_name`     Product purchased
+  `category`         Product category
+  `quantity`         Quantity ordered
+  `unit_price`       Price per unit
+  `discount_pct`     Discount percentage
+  `payment_method`   Payment method used
+  `order_status`     Order status
+
+*The cleaned CSV used in the project is named
+`ecommerce_customer_analysis_cleaned.csv`.*
+
+## 3. Tools & Technologies
+
+  Tool / Technology   Purpose
+  ------------------- -----------------------------------------
+  Python              Data inspection and preprocessing
+  Pandas              Data cleaning and manipulation
+  NumPy               Numerical operations
+  SQL / MySQL         Data storage and querying
+  Power BI            Interactive dashboard and visualisation
+  DAX                 Measures and business calculations
+  Excel / CSV         Dataset handling and data exchange
+  Git & GitHub        Version control and project sharing
+
+## 4. Data Cleaning & Transformation
+
+The raw dataset was inspected and prepared before analysis.
+
+1.  Loaded the dataset into Python using Pandas.
+2.  Checked the dataset shape, column names, and data types.
+3.  Identified missing values, including missing values in the `gender`
+    column.
+4.  Checked for duplicate records.
+5.  Cleaned the data and converted columns to suitable data types,
+    including the order date and numeric price fields.
+6.  Prepared the cleaned dataset with 995 rows and 14 columns.
+7.  Loaded the cleaned data into MySQL for SQL-based analysis.
+8.  Created calculated amount fields for gross amount, discount amount,
+    net amount, and revenue.
+
+The cleaned dataset was stored in the MySQL database
+`naveed_data_analytics`, in the table
+`ecommerce_customer_analysis_cleaned`.
+
+## 5. DAX & Measures
+
+The Power BI dashboard includes business measures for its KPI cards and
+visualisations.
+
+  Measure                     Purpose
+  --------------------------- ------------------------------
+  Total Revenue               Total revenue generated
+  Average Order Value (AOV)   Average value per order
+  Total Customers             Number of customers
+  Total Orders                Number of orders
+  Delivered Orders            Orders with Delivered status
+  Cancelled Orders            Orders with Cancelled status
+  Returned Orders             Orders with Returned status
+
+The dashboard uses these measures to display key performance indicators
+and analyse revenue and order distribution.
+
+> **Note:** Measure names and calculations can differ depending on the
+> final DAX used in your `.pbix` file. Keep this section aligned with
+> your actual Power BI measures before publishing.
+
+## 6. Dashboard Features
+
+The CartX dashboard presents the analysis in a single interactive
+report.
+
+-   **KPI cards:** Total Revenue, Average Order Value, Total Customers,
+    and Total Orders.
+-   **Monthly Revenue Trend:** tracks revenue over time.
+-   **Order Status Distribution:** compares Delivered, Cancelled, and
+    Returned orders.
+-   **Category-wise Revenue:** compares revenue generated by product
+    categories.
+-   **Orders by Payment Method:** shows the distribution of orders
+    across payment methods.
+-   **City-wise Revenue:** compares revenue generated across cities.
+-   **Date Range Slicer:** filters the report by order date.
+
+## 7. Interactive Filters
+
+Users can explore the dashboard using the following filters:
+
+-   **Date Range** -- analyse a selected period.
+-   **Gender** -- filter customers by gender.
+-   **City** -- focus on a particular city.
+-   **Category** -- analyse a selected product category.
+
+The visuals and KPI cards respond to the selected filters, making it
+easier to explore different parts of the business.
+
+## 8. Key Business Questions
+
+This project aims to answer questions such as:
+
+1.  What is the total revenue generated?
+2.  What is the average order value?
+3.  How many customers and orders are recorded?
+4.  How does revenue change month by month?
+5.  What is the distribution of delivered, cancelled, and returned
+    orders?
+6.  Which product categories generate the highest revenue?
+7.  Which cities contribute the most revenue?
+8.  Which payment methods are used most frequently?
+9.  How do customer, city, category, and date filters affect business
+    performance?
+
+## 9. Key Insights
+
+The following figures are based on the project analysis and the
+dashboard's displayed results. Values may change when interactive
+filters are applied.
+
+-   **Total revenue:** approximately ₹10,18,780.60.
+-   **Average order value:** approximately ₹1,904.26.
+-   **Total customers:** 284.
+-   **Total orders:** 620.
+-   **Order status:** 535 Delivered, 57 Cancelled, and 28 Returned.
+-   **Top revenue-generating category:** Electronics.
+-   **Top revenue-generating city:** Pune.
+-   **Top revenue-generating products in the analysis:** Smart Watch,
+    Coffee Maker, and Bluetooth Headphones.
+
+These insights can help a business understand sales performance,
+customer activity, and areas that may need further attention.
+
+## 10. Project Structure
+
+A suggested GitHub repository structure is:
+
+``` text
+CartX-E-Commerce-Customer-Analysis/
+│
+├── data/
+│   ├── ecommerce_customer_analysis_cleaned.csv
+│   └── README.md
+│
+├── notebooks/
+│   └── ecommerce_customer_analysis.ipynb
+│
+├── sql/
+│   └── ecommerce_analysis.sql
+│
+├── powerbi/
+│   └── CartX_E-Commerce_Dashboard.pbix
+│
+├── assets/
+│   └── cartx-dashboard.png
+│
+├── README.md
+└── .gitignore
+```
+
+Rename the example files and folders to match the files you actually
+upload. If you do not have a separate SQL script or notebook, do not
+create an empty placeholder just to match this example.
+
+## 11. How to Use
+
+1.  Clone or download this repository.
+
+2.  Open the notebook in Jupyter Notebook or Google Colab.
+
+3.  Install the required Python libraries if they are not already
+    available:
+
+    ``` bash
+    pip install pandas numpy matplotlib
+    ```
+
+4.  Place the cleaned CSV in the expected `data/` folder and update the
+    notebook path if needed.
+
+5.  Run the notebook cells to inspect and analyse the dataset.
+
+6.  Import the cleaned data into MySQL if you want to run the SQL
+    analysis. Update the connection details for your own environment.
+
+7.  Open the `.pbix` file using Microsoft Power BI Desktop.
+
+8.  If Power BI asks for a data source, update the file or database
+    connection.
+
+9.  Use the slicers to explore revenue, customers, orders, categories,
+    payment methods, and cities.
+
+## 12. Skills Demonstrated
+
+-   Data loading, inspection, and cleaning.
+-   Handling missing values and duplicate checks.
+-   Data type conversion and transformation.
+-   Exploratory data analysis (EDA).
+-   Data manipulation using Pandas and NumPy.
+-   SQL querying and relational data handling.
+-   Creating business measures using DAX.
+-   Building interactive dashboards in Power BI.
+-   Data visualisation and business insight generation.
+-   Presenting analytical findings in a GitHub project.
+
+## 13. About the Project
+
+**CartX** is a portfolio project created to demonstrate an end-to-end
+data analytics workflow, from raw dataset inspection and cleaning to SQL
+analysis and Power BI dashboard development.
+
+The project applies practical data analytics tools to an e-commerce
+business scenario and turns raw records into meaningful business
+information.
+
+## 14. Future Improvements
+
+-   Add customer segmentation using RFM (Recency, Frequency, Monetary)
+    analysis.
+-   Build customer retention and repeat-purchase analysis.
+-   Analyse monthly and year-over-year growth.
+-   Add product-level performance and profitability analysis.
+-   Automate data cleaning and refresh workflows.
+-   Connect Power BI directly to a database for scheduled refresh.
+-   Add forecasting to estimate future sales.
+-   Improve the dashboard with drill-through pages and tooltips.
+
+## 15. Conclusion
+
+This project demonstrates how Python, Pandas, NumPy, SQL, and Power BI
+can be used together to clean, analyse, and visualise e-commerce data.
+The interactive CartX dashboard makes it easier to monitor key business
+metrics and explore revenue, orders, customers, product categories,
+payment methods, and city-wise performance.
+
+------------------------------------------------------------------------
+
+## Author
+
+**Naveed**\
+B.Tech -- Computer Science (Artificial Intelligence & Machine Learning)
+
+If you find this project useful, feel free to explore the repository and
+share feedback.
